@@ -13,8 +13,8 @@ On the first run it installs everything it needs, then prints a URL and a passwo
 ```
   butteredsausages is running
   Open one of these in any browser on another device:
-    http://192.168.1.53:6080/
-  Password: sZbvIK44
+    http://192.168.1.50:6080/
+  Password: Xk3vQ9pa
 ```
 
 Open that URL from your laptop or phone, type the password, and you're looking at Firefox running on the server.
