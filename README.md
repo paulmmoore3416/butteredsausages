@@ -76,3 +76,35 @@ Example: `BS_BIND=127.0.0.1 ./butteredsausages.sh`, then on your laptop run `ssh
 ## Supported systems
 
 Debian/Ubuntu (apt), Fedora/RHEL/Rocky/Alma (dnf/yum + EPEL), Arch (pacman), openSUSE (zypper) and Alpine (apk), on x86_64 and aarch64. Installing packages needs root or sudo. Everything else runs as your user.
+
+---
+
+# chickenandstarburst
+
+Opens a browser window so you can sign in or enter a code. On a machine with a screen it uses your normal browser. On a headless machine it starts butteredsausages for you and prints the viewer URL.
+
+```
+./chickenandstarburst.sh                          # asks which site, and for an optional code
+./chickenandstarburst.sh github                   # open a sign-in page by shortcut
+./chickenandstarburst.sh https://example.com/login
+./chickenandstarburst.sh microsoft --code ABCD-1234   # open the page and type the code for you
+./chickenandstarburst.sh --list                   # show all shortcuts
+```
+
+**Shortcuts:** github, github-login, microsoft/azure, google, youtube, tailscale, aws, gitlab, cloudflare, claude, netflix, hulu, plex, disney, max, twitch, amazon and spotify. Any URL works too.
+
+**Device-code logins.** Pipe a login command's output in. The script prints the output as normal, opens the first link it sees, and types the code it finds (for example `WXYZ-9876`):
+
+```
+az login --use-device-code 2>&1 | ./chickenandstarburst.sh -
+gh auth login --web 2>&1 | ./chickenandstarburst.sh -
+```
+
+| Option | Meaning |
+|---|---|
+| `--code CODE` | code to type into the page once it loads |
+| `--no-type` | show the code but don't type it |
+| `--remote` | use the headless browser even if this machine has a screen |
+| `--wait SECS` | how long to let the page load before typing (default 6) |
+
+When it types a code, it types into whichever box the page has selected. Check the code in the viewer before you press Continue.
